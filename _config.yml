@@ -1,0 +1,5 @@
+title: Interview Daily
+description: A daily newspaper of SDE-2 interview experiences, questions and preparation notes.
+theme: minima
+markdown: kramdown
+permalink: /:year/:month/:day/:title/

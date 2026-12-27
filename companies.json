@@ -1,0 +1,40 @@
+{
+  "companies": [
+    "Cisco",
+    "Walmart",
+    "BNY",
+    "MakeMyTrip",
+    "Atlassian",
+    "Arcesium",
+    "Confluent",
+    "Greenlight",
+    "ThoughtSpot",
+    "Morgan Stanley",
+    "Qualcomm",
+    "PayPal",
+    "Nutanix"
+  ],
+  "similar_companies": [
+    "Adobe",
+    "Salesforce",
+    "ServiceNow",
+    "Oracle",
+    "Uber",
+    "Amazon",
+    "Microsoft",
+    "Google",
+    "Bloomberg",
+    "Intuit",
+    "Expedia",
+    "Stripe",
+    "Visa",
+    "JPMorgan Chase",
+    "Flipkart",
+    "PhonePe",
+    "Razorpay",
+    "Groww",
+    "Snowflake",
+    "Databricks",
+    "Rubrik"
+  ]
+}
