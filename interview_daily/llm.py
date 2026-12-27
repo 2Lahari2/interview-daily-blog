@@ -11,10 +11,29 @@ from google.genai import types
 from pydantic import BaseModel
 
 from .models import QuestionBatch, ReportBatch, SolutionBatch
+from tenacity import (
+    before_sleep_log,
+    retry,
+    retry_if_exception,
+    stop_after_attempt,
+    wait_exponential_jitter,
+)
 
 load_dotenv()
 LOG = logging.getLogger(__name__)
 T = TypeVar("T", bound=BaseModel)
+
+def is_retryable_gemini_error(exc: Exception) -> bool:
+    status = getattr(exc, "code", None)
+
+    if not isinstance(status, int):
+        status = getattr(exc, "status_code", None)
+
+    if not isinstance(status, int):
+        response = getattr(exc, "response", None)
+        status = getattr(response, "status_code", None)
+
+    return status in {429, 500, 502, 503, 504}
 
 
 class GeminiService:
@@ -25,6 +44,13 @@ class GeminiService:
         self.model = os.getenv("GEMINI_MODEL", "gemini-3.8-flash").strip()
         self.client = genai.Client(api_key=api_key)
 
+    @retry(
+        retry=retry_if_exception(is_retryable_gemini_error),
+        wait=wait_exponential_jitter(initial=2, max=30),
+        stop=stop_after_attempt(4),
+        before_sleep=before_sleep_log(LOG, logging.WARNING),
+        reraise=True,
+    )
     def structured(self, prompt: str, schema: type[T]) -> T:
         response = self.client.models.generate_content(
             model=self.model,
