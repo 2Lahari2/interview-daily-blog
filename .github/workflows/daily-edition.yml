@@ -31,7 +31,11 @@ jobs:
           TAVILY_API_KEY: ${{ secrets.TAVILY_API_KEY }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_MODEL: gemini-3.8-flash
-        run: python run.py
+        run: |
+          pwd
+          ls -la
+          find . -maxdepth 3 -type f
+          python run.py
 
       - name: Commit generated edition
         run: |
